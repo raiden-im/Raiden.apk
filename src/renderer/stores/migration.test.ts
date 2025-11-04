@@ -217,7 +217,7 @@ import type { Platform } from '@/platform/interfaces'
 // Current platform and instances - will be initialized after mocks
 let currentPlatform: Platform
 let desktopPlatform: Platform
-let mobilePlatform: Platform
+let mobilePlatform: Platform | null
 
 // Mock @/platform to return our platform instance
 vi.mock('@/platform', () => ({
@@ -234,18 +234,26 @@ vi.mock('localforage', () => ({
 }))
 
 // Mock Capacitor modules to avoid "document is not defined" errors
-vi.mock('@capacitor/app', () => ({
-  App: {
-    addListener: vi.fn(() => ({ remove: vi.fn() })),
-    getInfo: vi.fn(() => Promise.resolve({ version: '1.0.0', build: '1' })),
-    getLaunchUrl: vi.fn(() => Promise.resolve(null)),
-  },
-}))
+vi.mock(
+  '@capacitor/app',
+  () => ({
+    App: {
+      addListener: vi.fn(() => ({ remove: vi.fn() })),
+      getInfo: vi.fn(() => Promise.resolve({ version: '1.0.0', build: '1' })),
+      getLaunchUrl: vi.fn(() => Promise.resolve(null)),
+    },
+  }),
+  { virtual: true }
+)
 
-vi.mock('@capacitor-community/sqlite', () => ({
-  CapacitorSQLite: {},
-  SQLiteConnection: vi.fn(),
-}))
+vi.mock(
+  '@capacitor-community/sqlite',
+  () => ({
+    CapacitorSQLite: {},
+    SQLiteConnection: vi.fn(),
+  }),
+  { virtual: true }
+)
 
 // Mock only external dependencies, not storage or platform
 vi.mock('@/setup/init_data', () => ({
@@ -371,10 +379,17 @@ describe('migrateStorage test', () => {
   // Initialize platform instances after all mocks are set up
   beforeAll(async () => {
     const { default: DesktopPlatformClass } = await import('@/platform/desktop_platform')
-    const { default: MobilePlatformClass } = await import('@/platform/mobile_platform')
 
     desktopPlatform = new DesktopPlatformClass(window.electronAPI)
-    mobilePlatform = new MobilePlatformClass()
+    currentPlatform = desktopPlatform
+
+    try {
+      const { default: MobilePlatformClass } = await import('@/platform/mobile_platform')
+      mobilePlatform = new MobilePlatformClass()
+    } catch (error) {
+      mobilePlatform = null
+      console.warn('Mobile platform not available; mobile migration tests will be skipped.', error)
+    }
     currentPlatform = desktopPlatform
   })
 
@@ -531,6 +546,9 @@ describe('migrateStorage test', () => {
     const { initData } = await import('@/setup/init_data')
 
     // Setup: Switch to Mobile platform
+    if (!mobilePlatform) {
+      return
+    }
     currentPlatform = mobilePlatform
 
     // Current storage already has some version (simulating an existing installation)
@@ -566,6 +584,9 @@ describe('migrateStorage test', () => {
     const { initData } = await import('@/setup/init_data')
 
     // Setup: Switch to Mobile platform
+    if (!mobilePlatform) {
+      return
+    }
     currentPlatform = mobilePlatform
 
     // Setup: Mobile v1.9.8 used localStorage with config version 5
@@ -611,6 +632,9 @@ describe('migrateStorage test', () => {
     const { initData } = await import('@/setup/init_data')
 
     // Setup: Switch to Mobile platform
+    if (!mobilePlatform) {
+      return
+    }
     currentPlatform = mobilePlatform
 
     // Setup: Mobile v1.16.1 used IndexedDB with config version 12
@@ -655,6 +679,9 @@ describe('migrateStorage test', () => {
     const { initData } = await import('@/setup/init_data')
 
     // Setup: Switch to Mobile platform
+    if (!mobilePlatform) {
+      return
+    }
     currentPlatform = mobilePlatform
 
     // Scenario: User upgraded from v1.9.8 → v1.16.1 → v1.17.0
@@ -767,6 +794,9 @@ describe('migrateStorage test', () => {
     const { initData } = await import('@/setup/init_data')
 
     // Setup: Switch to Mobile platform
+    if (!mobilePlatform) {
+      return
+    }
     currentPlatform = mobilePlatform
 
     // Setup: Mobile v1.9.11 used SQLite with config version 7

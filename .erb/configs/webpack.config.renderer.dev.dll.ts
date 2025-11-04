@@ -16,7 +16,9 @@ const EXCLUDE_MODULES = new Set([
     '@modelcontextprotocol/sdk', // avoid `Package path . is not exported from package` error
     '@mastra/core',
     '@mastra/rag',
+    '@mastra/libsql',
     '@libsql/client',
+    'libsql',
     'capacitor-stream-http', // local file dependency
     'epub', // native dependency for main process only
     '@capacitor/android', // capacitor mobile dependencies

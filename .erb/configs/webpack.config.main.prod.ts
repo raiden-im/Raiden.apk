@@ -11,6 +11,7 @@ import JavaScriptObfuscator from 'webpack-obfuscator'
 import checkNodeEnv from '../scripts/check-node-env'
 import baseConfig from './webpack.config.base'
 import webpackPaths from './webpack.paths'
+import { dependencies as externals } from '../../release/app/package.json'
 
 checkNodeEnv('production')
 
@@ -33,6 +34,7 @@ const configuration: webpack.Configuration = {
             type: 'umd',
         },
     },
+    externals: [...Object.keys(externals || {})],
 
     optimization: {
         minimizer: [
