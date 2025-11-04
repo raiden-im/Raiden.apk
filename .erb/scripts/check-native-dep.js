@@ -30,7 +30,7 @@ if (dependencies) {
     const dependenciesKeys = Object.keys(dependencies)
     
     // Packages to exclude from native dependency check
-    const excludePackages = ['capacitor-stream-http', 'epub'] // Capacitor plugins are not native Electron dependencies, epub is used in main process
+    const excludePackages = ['capacitor-stream-http'] // Capacitor plugins are not native Electron dependencies
     
     // Check for packages with binding.gyp (source-based native modules)
     const nativeDepsByBindingGyp = fs

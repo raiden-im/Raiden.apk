@@ -1,8 +1,9 @@
+import AdmZip from 'adm-zip'
 import * as chardet from 'chardet'
-import Epub from 'epub'
 import * as fs from 'fs-extra'
 import * as iconv from 'iconv-lite'
 import officeParser from 'officeparser'
+import * as xml2js from 'xml2js'
 import { isEpubFilePath, isOfficeFilePath } from '../shared/file-extensions'
 import { getLogger } from './util'
 
@@ -111,74 +112,109 @@ export async function parseFile(filePath: string) {
 }
 
 export async function parseEpub(filePath: string): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const epub = new Epub(filePath)
+  try {
+    const zip = new AdmZip(filePath)
+    const parser = new xml2js.Parser()
 
-    epub.on('error', (error) => {
-      log.error('EPUB parsing error:', error)
-      reject(error)
-    })
+    // Read container.xml to find the .opf file
+    const containerEntry = zip.getEntry('META-INF/container.xml')
+    if (!containerEntry) {
+      throw new Error('Invalid EPUB: META-INF/container.xml not found')
+    }
 
-    epub.on('end', async () => {
-      try {
-        const metadata = epub.metadata as { title?: string; creator?: string; language?: string }
-        log.info('EPUB metadata:', {
-          title: metadata.title,
-          creator: metadata.creator,
-          language: metadata.language,
-          chapters: epub.flow.length,
-        })
+    const containerXml = containerEntry.getData().toString('utf8')
+    const containerData = await parser.parseStringPromise(containerXml)
+    const opfPath = containerData.container.rootfiles[0].rootfile[0].$['full-path']
 
-        // Helper function to process a single chapter
-        const processChapter = async (chapter: { id: string }): Promise<string | null> => {
-          try {
-            const chapterText = await new Promise<string>((resolveChapter, rejectChapter) => {
-              epub.getChapter(chapter.id, (error, text) => {
-                if (error) {
-                  log.error(`Error reading chapter ${chapter.id}:`, error)
-                  rejectChapter(error)
-                } else {
-                  resolveChapter(text || '')
-                }
-              })
-            })
+    log.debug(`Found OPF file at: ${opfPath}`)
 
-            // Remove HTML tags and extract plain text
-            let plainText = chapterText.replace(/<[^>]*>/g, '') // Remove HTML tags
+    // Read and parse the .opf file
+    const opfEntry = zip.getEntry(opfPath)
+    if (!opfEntry) {
+      throw new Error(`OPF file not found: ${opfPath}`)
+    }
 
-            // Decode HTML entities (including hex)
-            plainText = decodeHtmlEntities(plainText)
-              .replace(/\s+/g, ' ') // Replace multiple whitespaces with single space
-              .trim()
+    const opfXml = opfEntry.getData().toString('utf8')
+    const opfData = await parser.parseStringPromise(opfXml)
+    const pkg = opfData.package
 
-            return plainText || null
-          } catch (chapterError) {
-            log.warn(`Failed to read chapter ${chapter.id}, skipping:`, chapterError)
-            return null // Return null for failed chapters to continue processing
-          }
-        }
+    // Extract metadata
+    const metadata = pkg.metadata[0]
+    const title = metadata['dc:title'] ? metadata['dc:title'][0] : 'Unknown'
+    const creator = metadata['dc:creator'] ? metadata['dc:creator'][0] : 'Unknown'
 
-        // Extract text from all chapters using concurrent processing
-        log.info(`Starting concurrent processing of ${epub.flow.length} chapters with concurrency: 8`)
+    log.info('EPUB metadata:', { title, creator })
 
-        const chapterResults = await concurrentMap(epub.flow as { id: string }[], processChapter, 8)
-        const chapterTexts = chapterResults.filter((text: string | null) => text !== null) as string[]
-        log.info(`Successfully processed ${chapterTexts.length}/${epub.flow.length} chapters`)
+    // Get the spine (reading order)
+    const spine = pkg.spine[0].itemref || []
+    const manifest = pkg.manifest[0].item || []
 
-        const fullText = chapterTexts.join('\n\n')
+    // Create a map of manifest items
+    const manifestMap = new Map()
+    for (const item of manifest) {
+      manifestMap.set(item.$.id, item.$.href)
+    }
 
-        if (!fullText) {
-          throw new Error('No readable text content found in EPUB file')
-        }
-
-        log.info(`Successfully extracted ${fullText.length} characters from ${chapterTexts.length} chapters`)
-        resolve(fullText)
-      } catch (error) {
-        log.error('Error extracting EPUB content:', error)
-        reject(error)
+    // Get ordered list of content files
+    const contentFiles: string[] = []
+    for (const itemref of spine) {
+      const idref = itemref.$.idref
+      const href = manifestMap.get(idref)
+      if (href) {
+        contentFiles.push(href)
       }
-    })
+    }
 
-    epub.parse()
-  })
+    log.info(`Found ${contentFiles.length} content files in spine`)
+
+    // Get the base path for content files (directory containing .opf)
+    const basePath = opfPath.includes('/') ? opfPath.substring(0, opfPath.lastIndexOf('/') + 1) : ''
+
+    // Helper function to process a single content file
+    const processContentFile = async (href: string): Promise<string | null> => {
+      try {
+        const fullPath = basePath + href
+        const entry = zip.getEntry(fullPath)
+
+        if (!entry) {
+          log.warn(`Content file not found: ${fullPath}`)
+          return null
+        }
+
+        const content = entry.getData().toString('utf8')
+
+        // Remove HTML tags and extract plain text
+        let plainText = content.replace(/<[^>]*>/g, '') // Remove HTML tags
+
+        // Decode HTML entities (including hex)
+        plainText = decodeHtmlEntities(plainText)
+          .replace(/\s+/g, ' ') // Replace multiple whitespaces with single space
+          .trim()
+
+        return plainText || null
+      } catch (error) {
+        log.warn(`Failed to read content file ${href}, skipping:`, error)
+        return null
+      }
+    }
+
+    // Extract text from all content files using concurrent processing
+    log.info(`Starting concurrent processing of ${contentFiles.length} content files with concurrency: 8`)
+
+    const chapterResults = await concurrentMap(contentFiles, processContentFile, 8)
+    const chapterTexts = chapterResults.filter((text: string | null) => text !== null) as string[]
+    log.info(`Successfully processed ${chapterTexts.length}/${contentFiles.length} content files`)
+
+    const fullText = chapterTexts.join('\n\n')
+
+    if (!fullText) {
+      throw new Error('No readable text content found in EPUB file')
+    }
+
+    log.info(`Successfully extracted ${fullText.length} characters from ${chapterTexts.length} content files`)
+    return fullText
+  } catch (error) {
+    log.error('Error parsing EPUB:', error)
+    throw error
+  }
 }

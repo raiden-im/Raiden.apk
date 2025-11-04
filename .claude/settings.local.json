@@ -3,7 +3,9 @@
     "allow": [
       "Bash(npm run dev:*)",
       "Bash(npm install:*)",
-      "Bash(npm run postinstall:*)"
+      "Bash(npm run postinstall:*)",
+      "Bash(npm ls:*)",
+      "Bash(cat:*)"
     ],
     "deny": [],
     "ask": []
