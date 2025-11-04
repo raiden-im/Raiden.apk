@@ -1,6 +1,6 @@
 {
-  "name": "xyz.chatboxapp.ce",
-  "productName": "xyz.chatboxapp.ce",
+  "name": "xyz.raidenapp.ce",
+  "productName": "xyz.raidenapp.ce",
   "version": "0.0.1",
   "private": true,
   "description": "A desktop client for multiple cutting-edge AI models",
@@ -11,7 +11,7 @@
     "build:renderer": "cross-env NODE_ENV=production TS_NODE_TRANSPILE_ONLY=true webpack --config ./.erb/configs/webpack.config.renderer.prod.ts",
     "build:web": "cross-env CHATBOX_BUILD_PLATFORM=web npm run build:renderer && npm run delete-sourcemaps",
     "delete-sourcemaps": "ts-node ./.erb/scripts/delete-source-maps.js",
-    "postinstall": "patch-package",
+    "postinstall": "patch-package && ts-node .erb/scripts/check-native-dep.js && electron-builder install-app-deps && cross-env NODE_ENV=development TS_NODE_TRANSPILE_ONLY=true webpack --config ./.erb/configs/webpack.config.renderer.dev.dll.ts",
     "package": "ts-node ./.erb/scripts/clean.js dist && npm run build && electron-builder build --publish never",
     "package:all": "ts-node ./.erb/scripts/clean.js dist && npm run build && electron-builder build --publish never --win --mac --linux",
     "release:web": "bash release-web.sh",
@@ -26,7 +26,8 @@
     "dev:web": "cross-env DEV_WEB_ONLY=true CHATBOX_BUILD_PLATFORM=web npm start",
     "dev:debug": "cross-env MAIN_ARGS=\"--inspect=5858\" npm start",
     "start": "ts-node ./.erb/scripts/check-port-in-use.js && npm run start:renderer",
-    "start:main": "cross-env NODE_ENV=development electronmon -r ts-node/register/transpile-only .",
+    "start:main": "cross-env NODE_ENV=development electronmon .erb/dll/main.js",
+    "start:main:webpack": "cross-env NODE_ENV=development TS_NODE_TRANSPILE_ONLY=true webpack --config ./.erb/configs/webpack.config.main.dev.ts",
     "start:preload": "cross-env NODE_ENV=development TS_NODE_TRANSPILE_ONLY=true webpack --config ./.erb/configs/webpack.config.preload.dev.ts",
     "start:renderer": "cross-env NODE_ENV=development TS_NODE_TRANSPILE_ONLY=true webpack serve --config ./.erb/configs/webpack.config.renderer.dev.ts",
     "serve:web": "npx serve ./release/app/dist/renderer",
@@ -45,7 +46,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/chatboxai/chatbox.git"
+    "url": "https://github.com/raidenapp/raiden.git"
   },
   "keywords": [],
   "author": {
@@ -101,8 +102,8 @@
     "css-minimizer-webpack-plugin": "^5.0.0",
     "detect-port": "^1.5.1",
     "dotenv": "^16.3.1",
-    "electron": "^26.6.10",
-    "electron-builder": "^24.2.1",
+    "electron": "^38.0.0",
+    "electron-builder": "^25.0.0",
     "electron-devtools-installer": "^3.2.0",
     "electronmon": "^2.0.2",
     "file-loader": "^6.2.0",
@@ -169,9 +170,6 @@
     "@mantine/hooks": "^7.17.7",
     "@mantine/modals": "^7.17.7",
     "@mantine/spotlight": "^7.17.7",
-    "@mastra/core": "^0.13.2",
-    "@mastra/libsql": "^0.13.2",
-    "@mastra/rag": "^1.0.8",
     "@modelcontextprotocol/sdk": "^1.15.1",
     "@mozilla/readability": "^0.5.0",
     "@mui/icons-material": "^5.11.11",
@@ -185,6 +183,7 @@
     "@tanstack/react-router": "^1.114.23",
     "@tanstack/router-devtools": "^1.114.23",
     "@tanstack/zod-adapter": "^1.127.3",
+    "adm-zip": "^0.5.16",
     "ai": "^5.0.0",
     "auto-launch": "^5.0.6",
     "autosize": "^6.0.1",
@@ -253,6 +252,7 @@
     "tailwindcss-animate": "^1.0.7",
     "uuid": "^9.0.0",
     "web-vitals": "^2.1.4",
+    "xml2js": "^0.6.2",
     "zod": "^4.0.17",
     "zustand": "^5.0.6"
   },
