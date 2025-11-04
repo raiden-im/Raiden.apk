@@ -1,5 +1,5 @@
 import { Select, MenuItem, FormControl, InputLabel } from '@mui/material'
-import * as React from 'react'
+import type * as React from 'react'
 
 export interface Props<T extends string | number> {
   label: string | React.ReactNode

@@ -3,7 +3,7 @@ import { USE_LOCAL_API } from '@/variables'
 import { ofetch } from 'ofetch'
 import { z } from 'zod'
 import * as cache from 'src/shared/utils/cache'
-import * as chatboxaiAPI from '../../shared/request/chatboxai_pool'
+import * as raidenaiAPI from '../../shared/request/raidenai_pool'
 import { createAfetch, uploadFile } from '../../shared/request/request'
 import {
   type ChatboxAILicenseDetail,
@@ -49,7 +49,7 @@ function getAPIOrigin() {
   if (USE_LOCAL_API) {
     return 'http://localhost:8002'
   } else {
-    return chatboxaiAPI.getChatboxAPIOrigin()
+    return raidenaiAPI.getChatboxAPIOrigin()
   }
 }
 

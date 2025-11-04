@@ -2,7 +2,7 @@ import NiceModal, { useModal } from '@ebay/nice-modal-react'
 import { Button, Checkbox, Flex, Modal, NumberInput, Stack, Text, TextInput, Select } from '@mantine/core'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ProviderModelInfo } from 'src/shared/types'
+import type { ProviderModelInfo } from 'src/shared/types'
 
 const ModelEdit = NiceModal.create((props: { model?: ProviderModelInfo }) => {
   const modal = useModal()

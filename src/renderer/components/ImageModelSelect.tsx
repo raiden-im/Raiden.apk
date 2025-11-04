@@ -1,7 +1,7 @@
 import { useProviders } from '@/hooks/useProviders'
-import { Combobox, ComboboxProps, useCombobox } from '@mantine/core'
-import { FC, PropsWithChildren } from 'react'
-import { ModelProvider, ModelProviderEnum } from 'src/shared/types'
+import { Combobox, type ComboboxProps, useCombobox } from '@mantine/core'
+import type { FC, PropsWithChildren } from 'react'
+import { type ModelProvider, ModelProviderEnum } from 'src/shared/types'
 
 export type ImageModelSelectProps = PropsWithChildren<
   {

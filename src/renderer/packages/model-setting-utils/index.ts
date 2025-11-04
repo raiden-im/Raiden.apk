@@ -8,7 +8,7 @@ import {
   type Settings,
 } from 'src/shared/types'
 import AzureSettingUtil from './azure-setting-util'
-import ChatboxAISettingUtil from './chatboxai-setting-util'
+import RaidenAISettingUtil from './raidenai-setting-util'
 import ChatGLMSettingUtil from './chatglm-setting-util'
 import ClaudeSettingUtil from './claude-setting-util'
 import CustomClaudeSettingUtil from './custom-claude-util'
@@ -33,7 +33,7 @@ export function getModelSettingUtil(
 ): ModelSettingUtil {
   const hash: Record<ModelProvider, new () => ModelSettingUtil> = {
     [ModelProviderEnum.Azure]: AzureSettingUtil,
-    [ModelProviderEnum.ChatboxAI]: ChatboxAISettingUtil,
+    [ModelProviderEnum.ChatboxAI]: RaidenAISettingUtil,
     [ModelProviderEnum.ChatGLM6B]: ChatGLMSettingUtil,
     [ModelProviderEnum.Claude]: ClaudeSettingUtil,
     [ModelProviderEnum.Gemini]: GeminiSettingUtil,

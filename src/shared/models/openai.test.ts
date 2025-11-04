@@ -186,10 +186,10 @@ describe('OpenAI Adapter', () => {
       const toolCallParts = result.contentParts.filter((part) => part.type === 'tool-call')
       expect(toolCallParts.length).toBeGreaterThan(0)
 
-      const toolCall = toolCallParts[0] as { type: string; toolCallId: string; toolName: string; args: string }
+      const toolCall = toolCallParts[0] as { type: string; toolCallId: string; toolName: string; args: { location: string } }
       expect(toolCall.toolCallId).toBe('call_abc')
       expect(toolCall.toolName).toBe('get_weather')
-      expect(JSON.parse(toolCall.args)).toEqual({ location: 'Tokyo' })
+      expect(toolCall.args).toEqual({ location: 'Tokyo' })
     })
   })
 

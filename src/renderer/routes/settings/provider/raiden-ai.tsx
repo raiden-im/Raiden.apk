@@ -15,7 +15,7 @@ import { Trans, useTranslation } from 'react-i18next'
 import { type ModelProvider, ModelProviderEnum } from 'src/shared/types'
 import { ModelList } from '@/components/ModelList'
 import { ScalableIcon } from '@/components/ScalableIcon'
-import useChatboxAIModels from '@/hooks/useChatboxAIModels'
+import useRaidenAIModels from '@/hooks/useRaidenAIModels'
 import { trackingEvent } from '@/packages/event'
 import { getLicenseDetailRealtime } from '@/packages/remote'
 import platform from '@/platform'
@@ -38,7 +38,7 @@ const useLicenseDetail = (licenseKey: string) => {
   }
 }
 
-export const Route = createFileRoute('/settings/provider/chatbox-ai')({
+export const Route = createFileRoute('/settings/provider/raiden-ai')({
   component: RouteComponent,
 })
 
@@ -56,7 +56,7 @@ export function RouteComponent() {
   const [activating, setActivating] = useState(false)
   const [activateError, setActivateError] = useState<string>()
 
-  const { allChatboxAIModels, chatboxAIModels, refetch: refetchChatboxAIModels } = useChatboxAIModels()
+  const { allRaidenAIModels, raidenAIModels, refetch: refetchRaidenAIModels } = useRaidenAIModels()
 
   const deleteModel = (modelId: string) => {
     setProviderSettings({
@@ -101,7 +101,7 @@ export function RouteComponent() {
 
   const [showFetchedModels, setShowFetchedModels] = useState(false)
   const handleFetchModels = () => {
-    refetchChatboxAIModels()
+    refetchRaidenAIModels()
     setShowFetchedModels(true)
   }
 
@@ -111,7 +111,7 @@ export function RouteComponent() {
     <Stack gap="xxl">
       <Flex gap="xs" align="center">
         <Title order={3} c="chatbox-secondary">
-          Chatbox AI
+          Raiden AI
         </Title>
         <Button
           variant="transparent"
@@ -139,9 +139,9 @@ export function RouteComponent() {
 
       <Stack gap="xl">
         <Stack gap="md">
-          {/* Chatbox AI License */}
+          {/* Raiden AI License */}
           <Stack gap="xxs">
-            <Text fw="600">{t('Chatbox AI License')}</Text>
+            <Text fw="600">{t('Raiden AI License')}</Text>
             <Flex gap="xs" align="center">
               <PasswordInput
                 flex={1}
@@ -204,11 +204,11 @@ export function RouteComponent() {
             <>
               <Paper shadow="xs" p="sm" withBorder>
                 <Stack gap="lg">
-                  {/* Chatbox AI Standard Model Quota & Chatbox AI Advanced Model Quota */}
+                  {/* Raiden AI Standard Model Quota & Raiden AI Advanced Model Quota */}
                   {(
                     [
                       [
-                        t('Chatbox AI Quota'),
+                        t('Raiden AI Quota'),
                         licenseDetail.remaining_quota_unified * 100,
                         `${(licenseDetail.remaining_quota_unified * 100).toFixed(2)}%`,
                       ],
@@ -224,7 +224,7 @@ export function RouteComponent() {
                           ]
                         : []),
                       [
-                        t('Chatbox AI Image Quota'),
+                        t('Raiden AI Image Quota'),
                         licenseDetail.image_total_quota > 0
                           ? ((licenseDetail.image_total_quota - licenseDetail.image_used_count) /
                               licenseDetail.image_total_quota) *
@@ -281,7 +281,7 @@ export function RouteComponent() {
                   <Alert variant="light" color="yellow" p="sm">
                     <Flex gap="xs" align="center" c="chatbox-primary">
                       <ScalableIcon icon={IconExclamationCircle} className="flex-shrink-0" />
-                      <Text>{t('You have no more Chatbox AI quota left this month.')}</Text>
+                      <Text>{t('You have no more Raiden AI quota left this month.')}</Text>
 
                       <a
                         href={`https://chatboxai.app/redirect_app/manage_license/${language}/${settings.licenseKey}`}
@@ -326,7 +326,7 @@ export function RouteComponent() {
               <Paper shadow="xs" p="sm" withBorder>
                 <Stack gap="sm">
                   <Text fw="600" c="chatbox-brand">
-                    {t('Chatbox AI offers a user-friendly AI solution to help you enhance productivity')}
+                    {t('Raiden AI offers a user-friendly AI solution to help you enhance productivity')}
                   </Text>
                   <Stack>
                     {[
@@ -405,7 +405,7 @@ export function RouteComponent() {
             </Flex>
           </Flex>
 
-          <ModelList models={chatboxAIModels} showActions={true} onDeleteModel={deleteModel} showSearch={false} />
+          <ModelList models={raidenAIModels} showActions={true} onDeleteModel={deleteModel} showSearch={false} />
         </Stack>
       </Stack>
 
@@ -421,7 +421,7 @@ export function RouteComponent() {
         }}
       >
         <ModelList
-          models={allChatboxAIModels}
+          models={allRaidenAIModels}
           showActions={true}
           onAddModel={(model) =>
             setProviderSettings({
@@ -433,7 +433,7 @@ export function RouteComponent() {
               excludedModels: [...(providerSettings?.excludedModels || []), modelId],
             })
           }
-          displayedModelIds={chatboxAIModels.map((m) => m.modelId)}
+          displayedModelIds={raidenAIModels.map((m) => m.modelId)}
           showSearch={true}
         />
       </Modal>

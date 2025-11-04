@@ -43,7 +43,7 @@ export default class OpenAI extends AbstractAISDKModel {
       headers: this.options.apiHost.includes('openrouter.ai')
         ? {
             'HTTP-Referer': 'https://chatboxai.app',
-            'X-Title': 'Chatbox AI',
+            'X-Title': 'Raiden AI',
           }
         : undefined,
     })

@@ -1,8 +1,8 @@
 import WebSearch from './base'
 import { webBrowsing } from '@/packages/remote'
-import { SearchResult } from 'src/shared/types'
+import type { SearchResult } from 'src/shared/types'
 
-export class ChatboxSearch extends WebSearch {
+export class RaidenSearch extends WebSearch {
   private licenseKey: string
 
   constructor(licenseKey: string) {

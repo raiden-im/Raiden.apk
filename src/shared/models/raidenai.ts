@@ -1,6 +1,6 @@
 import { createGoogleGenerativeAI, type GoogleGenerativeAIProvider } from '@ai-sdk/google'
 import { createOpenAICompatible } from '@ai-sdk/openai-compatible'
-import { getChatboxAPIOrigin } from '../request/chatboxai_pool'
+import { getChatboxAPIOrigin } from '../request/raidenai_pool'
 import type { ChatboxAILicenseDetail, ProviderModelInfo } from '../types'
 import type { ModelDependencies } from '../types/adapters'
 import AbstractAISDKModel from './abstract-ai-sdk'
@@ -27,8 +27,8 @@ interface Config {
 
 // 将chatboxAIFetch移到类内部作为私有方法
 
-export default class ChatboxAI extends AbstractAISDKModel implements ModelInterface {
-  public name = 'ChatboxAI'
+export default class RaidenAI extends AbstractAISDKModel implements ModelInterface {
+  public name = 'RaidenAI'
 
   constructor(
     public options: Options,
@@ -64,7 +64,7 @@ export default class ChatboxAI extends AbstractAISDKModel implements ModelInterf
       return provider
     } else {
       const provider = createOpenAICompatible({
-        name: 'ChatboxAI',
+        name: 'RaidenAI',
         apiKey: this.options.licenseKey || '',
         baseURL: `${getChatboxAPIOrigin()}/gateway/openai/v1`,
         headers: {
@@ -95,15 +95,18 @@ export default class ChatboxAI extends AbstractAISDKModel implements ModelInterf
   }
 
   public async paint(
-    prompt: string,
-    num: number,
-    callback?: (picBase64: string) => any,
-    signal?: AbortSignal
+    params: {
+      prompt: string
+      images?: { imageUrl: string }[]
+      num: number
+    },
+    signal?: AbortSignal,
+    callback?: (picBase64: string) => void
   ): Promise<string[]> {
     const concurrence: Promise<string>[] = []
-    for (let i = 0; i < num; i++) {
+    for (let i = 0; i < params.num; i++) {
       concurrence.push(
-        this.callImageGeneration(prompt, signal).then((picBase64) => {
+        this.callImageGeneration(params.prompt, signal).then((picBase64) => {
           if (callback) {
             callback(picBase64)
           }

@@ -1,5 +1,5 @@
 import DesktopPlatform from './desktop_platform'
-import { Platform } from './interfaces'
+import type { Platform } from './interfaces'
 import WebPlatform from './web_platform'
 
 function initPlatform(): Platform {

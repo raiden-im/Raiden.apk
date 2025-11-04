@@ -1,5 +1,5 @@
 import platform from '@/platform'
-import { FetchOptions, ofetch } from 'ofetch'
+import { type FetchOptions, ofetch } from 'ofetch'
 import type { SearchResult } from 'src/shared/types'
 
 abstract class WebSearch {

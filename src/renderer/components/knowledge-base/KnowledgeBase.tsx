@@ -495,8 +495,8 @@ const KnowledgeBasePage: React.FC = () => {
                             {t('Models')}:
                           </Text>
                           <ModelPill
-                            modelValue={'Chatbox AI'}
-                            formatModelName={() => 'Chatbox AI'}
+                            modelValue={'Raiden AI'}
+                            formatModelName={() => 'Raiden AI'}
                             isProviderAvailable={() => canUseChatboxAIProvider}
                             type="embedding"
                             t={t}

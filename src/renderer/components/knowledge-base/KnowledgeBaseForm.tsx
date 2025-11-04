@@ -119,10 +119,10 @@ export const KnowledgeBaseProviderModeSelect: React.FC<KnowledgeBaseProviderMode
     <Radio.Group
       label={t('Model Provider')}
       value={value}
-      onChange={(value) => onChange(value as 'chatbox-ai' | 'custom')}
+      onChange={(value) => onChange(value as 'raiden-ai' | 'custom')}
     >
       <Group mt="xs">
-        <Radio value="chatbox-ai" label="Chatbox AI" disabled={isChatboxAIDisabled} />
+        <Radio value="raiden-ai" label="Raiden AI" disabled={isChatboxAIDisabled} />
         <Radio value="custom" label={t('Custom')} />
       </Group>
     </Radio.Group>

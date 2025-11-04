@@ -9,7 +9,7 @@ import {
 } from '../types'
 import type { ModelDependencies } from '../types/adapters'
 import AzureOpenAI from './azure'
-import ChatboxAI from './chatboxai'
+import RaidenAI from './raidenai'
 import ChatGLM from './chatglm'
 import Claude from './claude'
 import CustomClaude from './custom-claude'
@@ -78,7 +78,7 @@ export function getModel(
 
   switch (provider) {
     case ModelProviderEnum.ChatboxAI:
-      return new ChatboxAI(
+      return new RaidenAI(
         {
           licenseKey: globalSettings.licenseKey,
           model,
@@ -358,7 +358,7 @@ export const aiProviderNameHash: Record<ModelProvider, string> = {
   [ModelProviderEnum.OpenAI]: 'OpenAI API',
   [ModelProviderEnum.Azure]: 'Azure OpenAI API',
   [ModelProviderEnum.ChatGLM6B]: 'ChatGLM API',
-  [ModelProviderEnum.ChatboxAI]: 'Chatbox AI',
+  [ModelProviderEnum.ChatboxAI]: 'Raiden AI',
   [ModelProviderEnum.Claude]: 'Claude API',
   [ModelProviderEnum.Gemini]: 'Google Gemini API',
   [ModelProviderEnum.Ollama]: 'Ollama API',

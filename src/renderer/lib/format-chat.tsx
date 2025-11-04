@@ -1,5 +1,5 @@
 import Markdown from '@/components/Markdown'
-import { SessionThread } from '../../shared/types'
+import type { SessionThread } from '../../shared/types'
 import ReactDOMServer from 'react-dom/server'
 import storage from '@/storage'
 import * as base64 from '@/packages/base64'
@@ -8,7 +8,7 @@ import { getMessageText } from '@/utils/message'
 export function formatChatAsMarkdown(sessionName: string, threads: SessionThread[]) {
   let content = `# ${sessionName}\n\n`
   for (let i = 0; i < threads.length; i++) {
-    let thread = threads[i]
+    const thread = threads[i]
     content += `## ${i + 1}. ${thread.name}\n\n`
     for (const msg of thread.messages) {
       content += `**${msg.role}**: \n\n`
@@ -20,7 +20,7 @@ export function formatChatAsMarkdown(sessionName: string, threads: SessionThread
   content += `
 <a href="https://chatboxai.app" style="display: flex; align-items: center;">
 <img src='https://chatboxai.app/icon.png' style='width: 40px; height: 40px; padding-right: 6px'>
-<b style='font-size:30px'>Chatbox AI</b>
+<b style='font-size:30px'>Raiden AI</b>
 </a>
 `
   return content
@@ -29,7 +29,7 @@ export function formatChatAsMarkdown(sessionName: string, threads: SessionThread
 export function formatChatAsTxt(sessionName: string, threads: SessionThread[]) {
   let content = `==================================== [[${sessionName}]] ====================================`
   for (let i = 0; i < threads.length; i++) {
-    let thread = threads[i]
+    const thread = threads[i]
     content += `\n\n------------------------------ [${i + 1}. ${thread.name}] ------------------------------\n\n`
     for (const msg of thread.messages) {
       content += `▶ ${msg.role.toUpperCase()}: \n\n`
@@ -38,14 +38,14 @@ export function formatChatAsTxt(sessionName: string, threads: SessionThread[]) {
     content += '\n\n\n\n'
   }
   content += `========================================================================\n\n`
-  content += `Chatbox AI (https://chatboxai.app)`
+  content += `Raiden AI (https://chatboxai.app)`
   return content
 }
 
 export async function formatChatAsHtml(sessionName: string, threads: SessionThread[]) {
   let content = '<div class="prose-sm">\n'
   for (let i = 0; i < threads.length; i++) {
-    let thread = threads[i]
+    const thread = threads[i]
     content += `<h2>${i + 1}. ${thread.name}</h2>\n`
     for (const msg of thread.messages) {
       content += '<div class="mb-4">\n'
@@ -108,7 +108,7 @@ export async function formatChatAsHtml(sessionName: string, threads: SessionThre
         <hr />
         <a href="https://chatboxai.app" style="display: flex; align-items: center;" class="text-sky-500" target="_blank">
             <img src='https://chatboxai.app/icon.png' class="w-12 pr-2">
-            <b style='font-size:30px'>Chatbox AI</b>
+            <b style='font-size:30px'>Raiden AI</b>
         </a>
         <p><a a href="https://chatboxai.app" target="_blank">https://chatboxai.app</a></p>
     </div>

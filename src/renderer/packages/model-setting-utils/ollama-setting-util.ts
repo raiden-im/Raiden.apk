@@ -1,5 +1,5 @@
-import { ModelProvider, ModelProviderEnum, ProviderSettings, SessionType } from 'src/shared/types'
-import { ModelSettingUtil } from './interface'
+import { type ModelProvider, ModelProviderEnum, type ProviderSettings, type SessionType } from 'src/shared/types'
+import type { ModelSettingUtil } from './interface'
 import Ollama from 'src/shared/models/ollama'
 import BaseConfig from './base-config'
 import { createModelDependencies } from '@/adapters'

@@ -8,7 +8,7 @@ import {
 import BaseConfig from './base-config'
 import type { ModelSettingUtil } from './interface'
 
-export default class ChatboxAISettingUtil extends BaseConfig implements ModelSettingUtil {
+export default class RaidenAISettingUtil extends BaseConfig implements ModelSettingUtil {
   public provider: ModelProvider = ModelProviderEnum.ChatboxAI
 
   async getCurrentModelDisplayName(
@@ -17,9 +17,9 @@ export default class ChatboxAISettingUtil extends BaseConfig implements ModelSet
     providerSettings?: ProviderSettings
   ): Promise<string> {
     if (sessionType === 'picture') {
-      return `Chatbox AI`
+      return `Raiden AI`
     } else {
-      return `Chatbox AI (${providerSettings?.models?.find((m) => m.modelId === model)?.nickname || model})`
+      return `Raiden AI (${providerSettings?.models?.find((m) => m.modelId === model)?.nickname || model})`
     }
   }
 

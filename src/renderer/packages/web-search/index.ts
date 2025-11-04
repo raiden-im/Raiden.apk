@@ -3,10 +3,10 @@ import { getExtensionSettings, getLanguage, getLicenseKey } from '@/stores/setti
 import { cachified } from '@epic-web/cachified'
 import { truncate } from 'lodash'
 import { ChatboxAIAPIError } from '../../../shared/models/errors'
-import WebSearch from './base'
+import type WebSearch from './base'
 import { BingSearch } from './bing'
 import { BingNewsSearch } from './bing-news'
-import { ChatboxSearch } from './chatbox-search'
+import { RaidenSearch } from './raiden-search'
 import { TavilySearch } from './tavily'
 
 const MAX_CONTEXT_ITEMS = 10
@@ -28,7 +28,7 @@ function getSearchProviders() {
           'chatbox_search_license_key_required'
         )
       }
-      selectedProviders.push(new ChatboxSearch(licenseKey))
+      selectedProviders.push(new RaidenSearch(licenseKey))
       break
     case 'bing':
       selectedProviders.push(new BingSearch())
@@ -77,7 +77,6 @@ async function _searchRelatedResults(query: string, signal?: AbortSignal) {
         hasMore = true
         items.push(item)
       } else {
-        continue
       }
     }
     i++

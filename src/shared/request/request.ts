@@ -1,6 +1,6 @@
 import { ApiError, BaseError, ChatboxAIAPIError, NetworkError } from '../models/errors'
 import { parseJsonOrEmpty } from '../utils/json_utils'
-import { isChatboxAPI } from './chatboxai_pool'
+import { isChatboxAPI } from './raidenai_pool'
 
 interface PlatformInfo {
   type: string

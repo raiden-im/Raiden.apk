@@ -41,7 +41,7 @@ const changelog = `
 3. Added conversation compression feature that can compress conversation context through summarization to reduce token consumption in subsequent conversations
 4. Adjusted input box action buttons: merged image, file, and link buttons on desktop; moved create new topic to secondary menu on mobile
 5. Models now support displaying and setting contextWindow, maxOutput and other properties
-6. ChatboxAI image generation now supports uploading reference images
+6. RaidenAI image generation now supports uploading reference images
 7. Fixed issue where knowledge base embedding didn't support model IDs with colon characters
 8. Added Gemini provider model gemini-2.5-flash-image-preview with image generation support
 9. Fixed text overflow issue with extremely long words
@@ -175,12 +175,12 @@ Thanks to @xiaoxiaowesley, @chaoliu719, @Jesse205, @trrahul for their contributi
 
 1. Fixed Latex rendering issue
 2. Fixed left sidebar top drag issue
-3. Fixed ChatboxAI error message display
+3. Fixed RaidenAI error message display
 4. Added initialization process log display
 
 ### v1.12.0 - 2025.04.24
 
-1. Chatbox AI supports Gemini multimodal output
+1. Raiden AI supports Gemini multimodal output
 2. Fixed issue where the web browsing switch was not synchronized when regenerating messages
 3. Improved desktop UI, removing native titlebar
 4. Optimized mobile storage performance
@@ -319,11 +319,11 @@ Thanks to @xiaoxiaowesley, @chaoliu719, @Jesse205, @trrahul for their contributi
 
 ### v1.8.0 - 2024.12.22
 
-1. Introduced Web Browsing capability. Chatbox AI Models and Gemini 2.0 flash(API) can now be enabled to access real-time internet information, providing responses with cited sources
+1. Introduced Web Browsing capability. Raiden AI Models and Gemini 2.0 flash(API) can now be enabled to access real-time internet information, providing responses with cited sources
 2. Added first-token latency display for message generation, toggleable in settings
-3. Enhanced image preprocessing capabilities. You can now send images in more formats (e.g., svg, gif) - Chatbox automatically converts them to model-compatible formats and adjusts dimensions to meet model requirements
+3. Enhanced image preprocessing capabilities. You can now send images in more formats (e.g., svg, gif) - Raiden automatically converts them to model-compatible formats and adjusts dimensions to meet model requirements
 4. Double-click thread title to quickly access the thread list
-5. Improved compatibility for custom model provider configurations - Chatbox now automatically corrects and handles common configuration errors
+5. Improved compatibility for custom model provider configurations - Raiden now automatically corrects and handles common configuration errors
 6. Increased maximum temperature range to 2.0
 7. Added confirmation for all delete actions 
 8. Updated model list, removing deprecated models
@@ -351,8 +351,8 @@ Thanks to @xiaoxiaowesley, @chaoliu719, @Jesse205, @trrahul for their contributi
 
 ### v1.6.0 - 2024.11.03
 
-1. Now you can send web links. Chatbox will automatically fetch webpage content and include it in the chat context. Works with all models.
-2. Now you can send text files to any models. Chatbox will parse file content locally and include it in the chat context.
+1. Now you can send web links. Raiden will automatically fetch webpage content and include it in the chat context. Works with all models.
+2. Now you can send text files to any models. Raiden will parse file content locally and include it in the chat context.
 3. Added collapsible code blocks. Long code blocks in chat history are automatically collapsed (can be disabled in settings).
 4. Redesigned image preview window.
 5. Redesigned SVG image preview and save functionality.
@@ -394,7 +394,7 @@ Thanks to @xiaoxiaowesley, @chaoliu719, @Jesse205, @trrahul for their contributi
 
 ### v1.4.1 - 2024.09.04
 
-1. Chatbox AI service users can now choose from a wider range of models
+1. Raiden AI service users can now choose from a wider range of models
 2. Added Arabic language support (العربية)
 3. Improved LaTeX styling
 4. Fixed a rare issue that could cause data loss
@@ -446,7 +446,7 @@ Thanks to @xiaoxiaowesley, @chaoliu719, @Jesse205, @trrahul for their contributi
 
 ### v1.3.11 - 2024.05.26
 
-1. Chatbox AI 3.5 now supports sending images.
+1. Raiden AI 3.5 now supports sending images.
 2. Enhanced the interaction experience of the partner list.
 3. Improved code block color scheme in night mode.
 
@@ -483,7 +483,7 @@ Thanks to @xiaoxiaowesley, @chaoliu719, @Jesse205, @trrahul for their contributi
 
 **Miscellaneous:**
 - After switching between historical topics, the message list now automatically scrolls to the bottom.
-- Enabled access to local Ollama services within the Chatbox web version.
+- Enabled access to local Ollama services within the Raiden web version.
 
 
 ### v1.3.5
@@ -534,7 +534,7 @@ Thanks to @xiaoxiaowesley, @chaoliu719, @Jesse205, @trrahul for their contributi
 
 1. You can now use the ⬆️⬇️ arrow keys in the input field to select and quickly enter previous messages.
 2. Fixed the spell check feature, which can now be turned off in settings.
-3. Text copied from Chatbox will be copied to the clipboard as plain text without background color — a longstanding minor bug that has finally been resolved.
+3. Text copied from Raiden will be copied to the clipboard as plain text without background color — a longstanding minor bug that has finally been resolved.
 
 ### v1.2.2
 
@@ -554,7 +554,7 @@ Thanks to @xiaoxiaowesley, @chaoliu719, @Jesse205, @trrahul for their contributi
 
 ### v1.2.0
 
-- Added an image generation feature (Image Creator); you can now generate images within Chatbox, powered by the Dall-E-3 model.
+- Added an image generation feature (Image Creator); you can now generate images within Raiden, powered by the Dall-E-3 model.
 - Improved some usability issues.
 
 ### v1.1.4
@@ -665,7 +665,7 @@ Thanks to @xiaoxiaowesley, @chaoliu719, @Jesse205, @trrahul for their contributi
 
 ### v0.5.0
 
-- Built-in AI service "Chatbox AI" - ready to use out of the box with fast, hassle-free setup.
+- Built-in AI service "Raiden AI" - ready to use out of the box with fast, hassle-free setup.
 - Fixed the issue where the night theme would not work after restarting
 - Fix the issue of being unable to switch sessions while generating answers
 - Fixed lag issues when editing messages

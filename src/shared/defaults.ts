@@ -170,7 +170,7 @@ export function pictureSessionSettings(): SessionSettings {
 export const SystemProviders: ProviderBaseInfo[] = [
   {
     id: ModelProviderEnum.ChatboxAI,
-    name: 'Chatbox AI',
+    name: 'Raiden AI',
     type: ModelProviderType.ChatboxAI,
   },
   {

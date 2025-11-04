@@ -1,6 +1,6 @@
 import { ofetch } from 'ofetch'
 import WebSearch from './base'
-import { SearchResult } from 'src/shared/types'
+import type { SearchResult } from 'src/shared/types'
 
 export class TavilySearch extends WebSearch {
   private apiKey: string

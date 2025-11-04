@@ -1,5 +1,5 @@
 import { Loader } from 'lucide-react'
-import { Message } from 'src/shared/types'
+import type { Message } from 'src/shared/types'
 import { useTranslation } from 'react-i18next'
 import { Typography } from '@mui/material'
 import { Trans } from 'react-i18next'
@@ -41,7 +41,7 @@ function MessageStatus(props: { status: NonNullable<Message['status']>[number] }
         {status.mode === 'local' && remoteConfig.setting_chatboxai_first && (
           <Typography variant="body2" sx={{ opacity: 0.5 }} className="pb-1">
             <Trans
-              i18nKey="Due to local processing limitations, <Link>Chatbox AI Service</Link> is recommended for enhanced document processing capabilities and better results."
+              i18nKey="Due to local processing limitations, <Link>Raiden AI Service</Link> is recommended for enhanced document processing capabilities and better results."
               components={{
                 Link: (
                   <LinkTargetBlank href="https://chatboxai.app/redirect_app/advanced_file_processing"></LinkTargetBlank>
@@ -69,7 +69,7 @@ function MessageStatus(props: { status: NonNullable<Message['status']>[number] }
         {status.mode === 'local' && remoteConfig.setting_chatboxai_first && (
           <Typography variant="body2" sx={{ opacity: 0.5 }} className="pb-1">
             <Trans
-              i18nKey="Due to local processing limitations, <Link>Chatbox AI Service</Link> is recommended to enhance webpage parsing capabilities, especially for dynamic pages."
+              i18nKey="Due to local processing limitations, <Link>Raiden AI Service</Link> is recommended to enhance webpage parsing capabilities, especially for dynamic pages."
               components={{
                 Link: (
                   <LinkTargetBlank href="https://chatboxai.app/redirect_app/advanced_url_processing"></LinkTargetBlank>

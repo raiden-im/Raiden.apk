@@ -2,10 +2,10 @@ import { useCallback, useMemo } from 'react'
 import { SystemProviders } from 'src/shared/defaults'
 import { ModelProviderEnum, type ProviderInfo } from 'src/shared/types'
 import { useSettingsStore } from '@/stores/settingsStore'
-import useChatboxAIModels from './useChatboxAIModels'
+import useRaidenAIModels from './useRaidenAIModels'
 
 export const useProviders = () => {
-  const { chatboxAIModels } = useChatboxAIModels()
+  const { raidenAIModels } = useRaidenAIModels()
   const { setSettings, ...settings } = useSettingsStore((state) => state)
   const providerSettingsMap = settings.providers
 
@@ -22,7 +22,7 @@ export const useProviders = () => {
             return {
               ...p,
               ...providerSettings,
-              models: chatboxAIModels,
+              models: raidenAIModels,
             }
           } else if (
             (!p.isCustom && providerSettings?.apiKey) ||
@@ -40,7 +40,7 @@ export const useProviders = () => {
           }
         })
         .filter((p) => !!p),
-    [providerSettingsMap, allProviderBaseInfos, chatboxAIModels, settings.licenseKey]
+    [providerSettingsMap, allProviderBaseInfos, raidenAIModels, settings.licenseKey]
   )
 
   const favoritedModels = useMemo(

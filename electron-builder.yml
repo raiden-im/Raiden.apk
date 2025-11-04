@@ -1,5 +1,5 @@
-productName: Chatbox
-appId: xyz.chatboxapp.app
+productName: Raiden
+appId: xyz.raidenapp.app
 asar: true
 asarUnpack: "**\\*.{node,dll}"
 files:
@@ -75,7 +75,7 @@ extraResources:
 
 publish:
   - provider: s3
-    bucket: chatbox
+    bucket: raiden
     endpoint: https://208624959c9d215edea0720162a740c1.r2.cloudflarestorage.com
     path: /releases
     channel: dev
