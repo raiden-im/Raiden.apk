@@ -109,7 +109,7 @@
     "file-loader": "^6.2.0",
     "fork-ts-checker-webpack-plugin": "^7.2.13",
     "html-webpack-plugin": "^5.5.1",
-    "husky": "^9.0.11",
+    "husky": "^9.1.7",
     "i18next-parser": "^9.3.0",
     "identity-obj-proxy": "^3.0.0",
     "javascript-obfuscator": "^4.0.2",
