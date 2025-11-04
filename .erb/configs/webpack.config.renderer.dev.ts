@@ -211,6 +211,14 @@ const configuration: webpack.Configuration = {
         .on('error', (spawnError) => console.error(spawnError))
 
       if (!DEV_WEB_ONLY) {
+        console.log('Starting main.js webpack builder...')
+        const mainWebpackProcess = spawn('npm', ['run', 'start:main:webpack'], {
+          shell: true,
+          stdio: 'inherit',
+        })
+          .on('close', (code: number) => process.exit(code!))
+          .on('error', (spawnError) => console.error(spawnError))
+
         console.log('Starting Main Process...')
         let args = ['run', 'start:main']
         if (process.env.MAIN_ARGS) {
@@ -222,6 +230,7 @@ const configuration: webpack.Configuration = {
         })
           .on('close', (code: number) => {
             preloadProcess.kill()
+            mainWebpackProcess.kill()
             process.exit(code!)
           })
           .on('error', (spawnError) => console.error(spawnError))

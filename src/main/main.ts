@@ -9,7 +9,7 @@
  * `./src/main.js` using webpack. This gives us some performance wins.
  */
 import { app, BrowserWindow, globalShortcut, ipcMain, Menu, nativeTheme, session, shell, Tray } from 'electron'
-import log from 'electron-log/main'
+import log from 'electron-log/main.js'
 import { autoUpdater } from 'electron-updater'
 import os from 'os'
 import path from 'path'
@@ -256,7 +256,6 @@ async function createWindow() {
     webPreferences: {
       spellcheck: true,
       webSecurity: false, // 其中一个作用是解决跨域问题
-      allowRunningInsecureContent: false,
       preload: app.isPackaged ? path.join(__dirname, 'preload.js') : path.join(__dirname, '../../.erb/dll/preload.js'),
     },
   })
@@ -313,16 +312,17 @@ async function createWindow() {
   // https://www.computerhope.com/jargon/m/menubar.htm
   mainWindow.setMenuBarVisibility(false)
 
-  // 网络问题
-  session.defaultSession.webRequest.onHeadersReceived((details, callback) => {
-    callback({
-      responseHeaders: {
-        ...details.responseHeaders,
-        // 'Content-Security-Policy': ['default-src \'self\'']
-        // 'Content-Security-Policy': ['*'], // 为了支持代理
-      },
-    })
-  })
+  // 网络问题 - webRequest.onHeadersReceived is deprecated in Electron 38+
+  // Removed to maintain compatibility with Electron 38
+  // session.defaultSession.webRequest.onHeadersReceived((details, callback) => {
+  //   callback({
+  //     responseHeaders: {
+  //       ...details.responseHeaders,
+  //       // 'Content-Security-Policy': ['default-src \'self\'']
+  //       // 'Content-Security-Policy': ['*'], // 为了支持代理
+  //     },
+  //   })
+  // })
 
   // 监听系统主题更新
   nativeTheme.on('updated', () => {

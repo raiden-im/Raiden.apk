@@ -1,5 +1,5 @@
 import type { BrowserWindow } from 'electron'
-import log from 'electron-log/main'
+import log from 'electron-log/main.js'
 
 export function handleDeepLink(mainWindow: BrowserWindow, link: string) {
   log.info('handleDeepLink', link)

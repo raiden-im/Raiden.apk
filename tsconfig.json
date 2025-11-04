@@ -19,5 +19,12 @@
         "outDir": ".erb/dll",
         "skipLibCheck": true
     },
+    "ts-node": {
+        "esm": false,
+        "transpileOnly": true,
+        "compilerOptions": {
+            "module": "commonjs"
+        }
+    },
     "exclude": ["node_modules", "dist", "tmp", "test", "release", ".erb/dll", "ios", "android"]
 }
