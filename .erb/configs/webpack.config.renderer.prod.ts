@@ -163,7 +163,7 @@ const configuration: webpack.Configuration = {
       },
       isBrowser: false,
       isDevelopment: false,
-      favicon: path.join(webpackPaths.srcRendererPath, 'favicon.ico'),
+      favicon: path.join(__dirname, '../../assets/raiden-logo.png'),
     }),
 
     new webpack.DefinePlugin({

@@ -33,7 +33,7 @@ import {
 } from './store-node'
 import { resolveHtmlPath } from './util'
 import * as windowState from './window_state'
-// 这行代码是解决 Windows 通知的标题和图标不正确的问题,标题会错误显示成 electron.app.Chatbox
+// 这行代码是解决 Windows 通知的标题和图标不正确的问题,标题会错误显示成 electron.app.Raiden
 // 参考：https://stackoverflow.com/questions/65859634/notification-from-electron-shows-electron-app-electron
 if (process.platform === 'win32') {
   app.setAppUserModelId(app.name)
@@ -49,10 +49,10 @@ const getAssetPath = (...paths: string[]): string => {
 
 if (process.defaultApp) {
   if (process.argv.length >= 2) {
-    app.setAsDefaultProtocolClient('chatbox', process.execPath, [path.resolve(process.argv[1])])
+    app.setAsDefaultProtocolClient('raiden', process.execPath, [path.resolve(process.argv[1])])
   }
 } else {
-  app.setAsDefaultProtocolClient('chatbox')
+  app.setAsDefaultProtocolClient('raiden')
 }
 
 // --------- 全局变量 ---------
@@ -141,7 +141,7 @@ function unregisterShortcuts() {
 
 function createTray() {
   const locale = new Locale()
-  let iconPath = getAssetPath('icon.png')
+  let iconPath = getAssetPath('raiden-logo.png')
   if (process.platform === 'darwin') {
     // 生成 iconTemplate.png 的命令
     // gm convert -background none ./iconTemplateRawPreview.png -resize 130% -gravity center -extent 512x512 iconTemplateRaw.png
@@ -164,7 +164,7 @@ function createTray() {
       accelerator: 'Command+Q',
     },
   ])
-  tray.setToolTip('Chatbox')
+  tray.setToolTip('Raiden')
   tray.setContextMenu(contextMenu)
   tray.on('double-click', showOrHideWindow)
   return tray
@@ -246,7 +246,7 @@ async function createWindow() {
     y: state.y,
     minWidth: windowState.minWidth,
     minHeight: windowState.minHeight,
-    icon: getAssetPath('icon.png'),
+    icon: getAssetPath('raiden-logo.png'),
     webPreferences: {
       spellcheck: true,
       webSecurity: false, // 其中一个作用是解决跨域问题
@@ -362,7 +362,7 @@ if (!gotTheLock) {
   app.on('second-instance', async (event, commandLine, workingDirectory) => {
     await showOrHideWindow()
     // on windows and linux, the deep link is passed in the command line
-    const url = commandLine.find((arg) => arg.startsWith('chatbox://'))
+    const url = commandLine.find((arg) => arg.startsWith('raiden://'))
     if (url && mainWindow) {
       handleDeepLink(mainWindow, url)
     }

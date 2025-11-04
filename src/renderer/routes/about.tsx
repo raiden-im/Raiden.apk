@@ -21,7 +21,7 @@ import { ScalableIcon } from '@/components/ScalableIcon'
 import { useIsSmallScreen } from '@/hooks/useScreenChange'
 import useVersion from '@/hooks/useVersion'
 import platform from '@/platform'
-import iconPNG from '@/static/icon.png'
+import iconPNG from '../../../assets/raiden-logo.png'
 import IMG_WECHAT_QRCODE from '@/static/wechat_qrcode.png'
 import { useLanguage } from '@/stores/settingsStore'
 
@@ -44,13 +44,13 @@ function RouteComponent() {
             <Stack flex={1} gap="xxs">
               <Flex justify="space-between" align="center">
                 <Title order={5} lh={1.5}>
-                  Chatbox {/\d/.test(version.version) ? `(v${version.version})` : ''}
+                  Raiden {/\d/.test(version.version) ? `(v${version.version})` : ''}
                 </Title>
 
                 {!isSmallScreen && (
                   <Button
                     size="xs"
-                    onClick={() => platform.openLink(`https://chatboxai.app/redirect_app/check_update/${language}`)}
+                    onClick={() => platform.openLink(`http://raiden.im/redirect_app/check_update/${language}`)}
                   >
                     {t('Check Update')}
                   </Button>
@@ -62,7 +62,7 @@ function RouteComponent() {
               <Flex gap="sm">
                 <Anchor
                   size="sm"
-                  href="https://chatboxai.app/privacy"
+                  href="http://raiden.im/privacy"
                   target="_blank"
                   underline="hover"
                   c="chatbox-tertiary"
@@ -71,7 +71,7 @@ function RouteComponent() {
                 </Anchor>
                 <Anchor
                   size="sm"
-                  href="https://chatboxai.app/terms"
+                  href="http://raiden.im/terms"
                   target="_blank"
                   underline="hover"
                   c="chatbox-tertiary"
@@ -89,8 +89,8 @@ function RouteComponent() {
                 <Title order={5}>正版提示</Title>
               </Flex>
               <Text>
-                近期出现了附带 Chatbox 的所谓一键本地部署 DeepSeek 的付费捆绑软件安装包。
-                Chatbox客户端本身是开源免费软件，只在官网(chatboxai.app)销售托管AI服务。
+                近期出现了附带 Raiden 的所谓一键本地部署 DeepSeek 的付费捆绑软件安装包。
+                Raiden客户端本身是开源免费软件，只在官网(raiden.im)销售托管AI服务。
                 如果发现上当受骗，请尽快在对应支付平台如微信、支付宝申请退款。
               </Text>
             </Stack>
@@ -100,8 +100,8 @@ function RouteComponent() {
             <ListItem
               icon={<BrandGithub className="w-full h-full" />}
               title={t('Github')}
-              link="https://github.com/chatboxai/chatbox"
-              value="chatbox"
+              link="https://github.com/raiden-im"
+              value="raiden-im"
             />
             {/* <ListItem
               icon={<BrandX className="w-full h-full" />}
@@ -122,7 +122,7 @@ function RouteComponent() {
             <ListItem
               icon={<IconHome className="w-full h-full" />}
               title={t('Homepage')}
-              link={`https://chatboxai.app/redirect_app/homepage/${language}`}
+              link={`http://raiden.im/redirect_app/homepage/${language}`}
             />
             <ListItem
               icon={<IconClipboard className="w-full h-full" />}
@@ -132,23 +132,23 @@ function RouteComponent() {
             <ListItem
               icon={<IconPencil className="w-full h-full" />}
               title={t('Feedback')}
-              link={`https://chatboxai.app/redirect_app/feedback/${language}`}
+              link={`http://raiden.im/redirect_app/feedback/${language}`}
             />
             <ListItem
               icon={<IconFileText className="w-full h-full" />}
               title={t('Changelog')}
-              link={`https://chatboxai.app/${language.split('-')[0] || 'en'}/help-center/changelog`}
+              link={`http://raiden.im/${language.split('-')[0] || 'en'}/help-center/changelog`}
             />
             <ListItem
               icon={<IconMail className="w-full h-full" />}
               title={t('E-mail')}
-              link={`mailto:hi@chatboxai.com`}
-              value="hi@chatboxai.com"
+              link={`mailto:lin@raiden.im`}
+              value="lin@raiden.im"
             />
             <ListItem
               icon={<IconMessage2 className="w-full h-full" />}
               title={t('FAQs')}
-              link={`https://chatboxai.app/${language.split('-')[0] || 'en'}/help-center/chatbox-ai-service-faqs`}
+              link={`http://raiden.im/${language.split('-')[0] || 'en'}/help-center/raiden-ai-service-faqs`}
             />
           </List>
         </Stack>
